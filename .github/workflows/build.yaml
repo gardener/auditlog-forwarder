@@ -55,6 +55,7 @@ jobs:
       ocm-labels: ${{ toJSON(matrix.args.ocm-labels) }}
       target: ${{ matrix.args.target }}
       extra-tags: latest
+      push: ${{ github.event_name != 'pull_request' && 'if-possible' || 'never' }}
 
   verify:
     runs-on: ubuntu-latest
