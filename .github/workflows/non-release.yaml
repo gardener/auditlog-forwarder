@@ -17,6 +17,7 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
+      packages: write
       id-token: write
 
   component-descriptor:
