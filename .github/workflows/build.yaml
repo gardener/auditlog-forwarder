@@ -29,6 +29,7 @@ jobs:
       - verify
     permissions:
       contents: read
+      packages: write
       id-token: write
     secrets: inherit
     uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
