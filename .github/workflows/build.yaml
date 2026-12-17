@@ -11,6 +11,8 @@ on:
           the mode to use. either `snapshot` or `release`. Will affect effective version, as well
           as target-oci-registry.
 
+permissions: {}
+
 jobs:
   prepare:
     uses: gardener/cc-utils/.github/workflows/prepare.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
@@ -55,6 +57,7 @@ jobs:
       ocm-labels: ${{ toJSON(matrix.args.ocm-labels) }}
       target: ${{ matrix.args.target }}
       extra-tags: latest
+      push: ${{ github.event_name != 'pull_request' && 'if-possible' || 'never' }}
 
   verify:
     runs-on: ubuntu-latest
